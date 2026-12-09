@@ -1,0 +1,9 @@
+# Always run dbt from the repository root (the Makefile does this), so the
+# relative paths below and in the models resolve correctly.
+demand_inventory:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/warehouse.duckdb
+      threads: 1

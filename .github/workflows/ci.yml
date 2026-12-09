@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Generate synthetic data and land it in bronze
+        run: |
+          python scripts/generate_synthetic.py --invoices 5000
+          python scripts/ingest_bronze.py
+      - name: Silver + gold + dbt tests
+        run: dbt build --project-dir dbt_project --profiles-dir dbt_project
+      - name: Unit tests
+        run: pytest -q
+      - name: Planner on sample data
+        run: python scripts/plan.py --sample --out output/plan_sample.xlsx

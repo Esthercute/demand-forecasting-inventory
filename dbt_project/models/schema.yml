@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_retail_lines
+    columns:
+      - name: invoice_no
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: stock_code
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+  - name: dim_sku_range
+    columns:
+      - name: stock_code
+        data_tests: [not_null, unique]
+  - name: dim_sku_profile
+    columns:
+      - name: stock_code
+        data_tests: [not_null, unique]
+      - name: abc_class
+        data_tests: [not_null]
+      - name: xyz_class
+        data_tests: [not_null]
+      - name: demand_pattern
+        data_tests: [not_null]
